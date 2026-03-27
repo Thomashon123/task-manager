@@ -3,9 +3,6 @@ import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import AppShell from "@/components/AppShell";
 
-import { FocusTimerProvider } from "../components/focus/FocusTimerProvider";
-import GlobalFocusReviewModal from "../components/focus/GlobalFocusReviewModal";
-
 const geistSans = Geist({
   variable: "--font-geist-sans",
   subsets: ["latin"],
@@ -17,8 +14,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "AI Advisor",
-  description: "Personal system dashboard",
+  title: "Task Manager",
+  description: "Simple task manager dashboard",
 };
 
 export default function RootLayout({
@@ -31,10 +28,7 @@ export default function RootLayout({
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
-        <FocusTimerProvider>
-          <AppShell>{children}</AppShell>
-          <GlobalFocusReviewModal />
-        </FocusTimerProvider>
+        <AppShell>{children}</AppShell>
       </body>
     </html>
   );
